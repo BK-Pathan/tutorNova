@@ -1,5 +1,12 @@
 /* Force navbar to flex with space-between */
 /* Reset and base styles */
+::-webkit-scrollbar{ width: 10px; }
+::-webkit-scrollbar-track{  background:rgb(160, 138, 110); }
+::-webkit-scrollbar-thumb{
+  background:rgb(51, 30, 3);;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover{ background:rgb(160, 138, 110); }
 * {
   margin: 0;
   padding: 0;
@@ -8,6 +15,7 @@
 }
 
 body{
+    font-family: Poppins, sans-serif !important;
    background:rgb(160, 138, 110);
 }
 .navbar {
@@ -321,7 +329,7 @@ img, video, iframe, .container, .hero-section {
 
 .section-heading {
   font-size: 2.8rem;
-  margin-bottom: 50px;
+  margin-bottom: 50px !important;
   color: white !important; /* Match text */
   position: relative;
 }
@@ -332,7 +340,8 @@ img, video, iframe, .container, .hero-section {
   height: 4px;
   background: rgb(93, 59, 16) !important; /* Sky blue underline */
   position: absolute;
-  bottom: -10px;
+  bottom: -5px !important;
+  margin-bottom: -5px !important;
   left: 50%;
   transform: translateX(-50%);
   border-radius: 2px;
@@ -947,5 +956,160 @@ body {
 .contact-box i {
   margin-right: 8px;
 }
+.contact-item i,
+.contact-box a{
+  color:  #b6a076 !important;
+}
+.contact-item a,
+.contact-box a{
+  color:  #bb8e35 !important;
+  font-size: 16px;
+}
 
+/* =========================
+   CERTIFICATES SECTION
+========================= */
+.certificates-section {
+  padding: 100px 20px;
+  background: linear-gradient(
+    145deg,
+    rgb(160, 138, 110),
+    rgb(120, 95, 70)
+  );
+  position: relative;
+}
 
+/* =========================
+   HEADING
+========================= */
+.section-heading {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.section-heading::after {
+  content: "";
+  width: 70px;
+  height: 4px;
+  background: #f5d7a1;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+.cert-subtitle {
+  text-align: center;
+  margin-bottom: 50px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.1rem;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.certificate-container {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  /* max-width: 1200px; */
+  margin: auto;
+}
+
+/* =========================
+   CARD (PREMIUM GLASS)
+========================= */
+.certificate-box {
+  width: 500px;
+  height: 650px;
+  aspect-ratio: 4 / 3;   /* or 3 / 4 for portrait certificate */
+  max-width: 100%;
+  
+  position: relative;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-radius: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  transition: all 0.4s ease;
+}
+
+/* Hover effect */
+.certificate-box:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* =========================
+   IMAGE (NO CROP)
+========================= */
+.certificate-box img {
+  width: 500px;
+  height: 650px;
+  object-fit: contain;  
+  padding: 15px;
+  transition: transform 0.4s ease;
+}
+
+.certificate-box:hover img {
+  transform: scale(1.04);
+}
+
+/* =========================
+   OPTIONAL LABEL (if you add)
+========================= */
+.cert-label {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  padding: 6px 14px;
+  font-size: 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .certificate-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .certificate-box {
+   width: 350px;
+   height: 455px;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.contact-item a:hover,
+.contact-item a:focus,
+.contact-item a:active {
+
+  color: burlywood !important;
+  text-decoration: none;
+}
